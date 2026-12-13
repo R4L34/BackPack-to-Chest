@@ -2,6 +2,7 @@ package com.r4l.backpack_chest;
 
 import org.apache.logging.log4j.Logger;
 
+import com.r4l.backpack_chest.handlers.KeybindHandler;
 import com.r4l.backpack_chest.network.NetworkHandler;
 import com.r4l.backpack_chest.proxy.CommonProxy;
 
@@ -35,6 +36,7 @@ public class Main {
         logger = event.getModLog();
         proxy.preInit(event);
         NetworkHandler.register();
+        KeybindHandler.init();
     }
 
     @EventHandler

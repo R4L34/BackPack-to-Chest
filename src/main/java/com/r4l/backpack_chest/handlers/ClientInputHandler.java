@@ -24,7 +24,7 @@ public class ClientInputHandler {
         // Only fire on initial key press (not key release or held repeat)
         if (Keyboard.getEventKeyState() && !Keyboard.isRepeatEvent()) {
             int key = Keyboard.getEventKey();
-            if (key == Keyboard.KEY_LEFT || key == Keyboard.KEY_RIGHT) {
+            if (KeybindHandler.ACTION_KEY.isActiveAndMatches(key)) {
                 NetworkHandler.INSTANCE.sendToServer(new PacketSwapGui());
                 event.setCanceled(true);
             }
